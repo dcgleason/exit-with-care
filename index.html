@@ -103,6 +103,8 @@
   }
   .faq details[open] summary::after{content:"\2013";}
   .faq p{margin:0;padding:0 0 18px;color:var(--muted);}
+  .faq .terms{padding-bottom:12px;}
+  .faq summary{font-size:21px;}
   footer{padding:40px 0 20px;font-size:16px;color:var(--muted);}
   footer .fname{font-weight:700;color:var(--ink);font-size:20px;margin-bottom:6px;}
   footer a{color:var(--ink);}
@@ -189,9 +191,9 @@
     <h2>How we do it</h2>
     <p class="narrow">We write your terms into the deal so that keeping your people is the buyer's best financial choice.</p>
 
-    <div class="grid grid-2" style="margin-top:26px;">
-      <div class="card">
-        <h3>Your employees stay on the payroll</h3>
+    <div class="faq" style="max-width:880px;margin-top:26px;">
+      <details>
+        <summary>Your employees stay on the payroll</summary>
         <ul class="terms">
           <li>
             <strong>Retention holdback.</strong>
@@ -206,10 +208,10 @@
             A share of the sale price goes into escrow and is paid straight to your employees at 6 and 12 months.
           </li>
         </ul>
-      </div>
+      </details>
 
-      <div class="card">
-        <h3>Their pay and benefits stay the same</h3>
+      <details>
+        <summary>Their pay and benefits stay the same</summary>
         <ul class="terms">
           <li>
             <strong>Pay and benefits locked in.</strong>
@@ -220,10 +222,10 @@
             Your managers and senior staff can share in the company's future growth through a profit pool or equity.
           </li>
         </ul>
-      </div>
+      </details>
 
-      <div class="card">
-        <h3>The company stays whole</h3>
+      <details>
+        <summary>The company stays whole</summary>
         <ul class="terms">
           <li>
             <strong>No merger or breakup without penalty.</strong>
@@ -238,10 +240,10 @@
             Your company name, brand and location stay the same for a set number of years.
           </li>
         </ul>
-      </div>
+      </details>
 
-      <div class="card">
-        <h3>You keep a voice</h3>
+      <details>
+        <summary>You keep a voice</summary>
         <ul class="terms">
           <li>
             <strong>A seat at the table.</strong>
@@ -252,7 +254,7 @@
             You can stay on for 6–24 months to hand off customers and relationships at your own pace.
           </li>
         </ul>
-      </div>
+      </details>
     </div>
 
     <p style="margin-top:22px;">You choose which protections matter most. We find a buyer who will sign them.</p>
