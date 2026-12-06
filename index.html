@@ -105,6 +105,19 @@
   .faq p{margin:0;padding:0 0 18px;color:var(--muted);}
   .faq .terms{padding-bottom:12px;}
   .faq summary{font-size:21px;}
+  .term{border-bottom:1px solid var(--line);}
+  .term:last-child{border-bottom:none;}
+  .term summary{
+    cursor:pointer;list-style:none;position:relative;
+    font-size:19px;font-weight:700;padding:13px 30px 13px 0;
+  }
+  .term summary::-webkit-details-marker{display:none;}
+  .term summary::after{
+    content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+    font-size:22px;font-weight:400;color:var(--ink);line-height:1;
+  }
+  .term[open] summary::after{content:"\2013";}
+  .term p{margin:0;padding:0 0 14px;color:var(--muted);font-size:18px;}
   footer{padding:40px 0 20px;font-size:16px;color:var(--muted);}
   footer .fname{font-weight:700;color:var(--ink);font-size:20px;margin-bottom:6px;}
   footer a{color:var(--ink);}
@@ -191,70 +204,62 @@
     <h2>How we do it</h2>
     <p class="narrow">We find you buyers who are open to write your terms into the deal so that keeping your people is the buyer's best financial choice.</p>
 
-    <div class="faq" style="max-width:880px;margin-top:26px;">
-      <details>
-        <summary>Your employees stay on the payroll</summary>
-        <ul class="terms">
-          <li>
-            <strong>Retention holdback.</strong>
-            Part of the price, typically 10–15%, is held back. The buyer gets it only if your team is still employed at 24 months.
-          </li>
-          <li>
-            <strong>Severance protection.</strong>
-            If the buyer lets anyone go without cause in the first two years, that person gets enhanced severance, paid by the buyer. Firing people becomes expensive.
-          </li>
-          <li>
-            <strong>Stay bonuses.</strong>
-            A share of the sale price goes into escrow and is paid straight to your employees at 6 and 12 months.
-          </li>
-        </ul>
-      </details>
+    <div class="grid grid-2" style="margin-top:26px;">
+      <div class="card">
+        <h3>Your employees stay on the payroll</h3>
+        <details class="term">
+          <summary>Retention holdback.</summary>
+          <p>Part of the price, typically 10–15%, is held back. The buyer gets it only if your team is still employed at 24 months.</p>
+        </details>
+        <details class="term">
+          <summary>Severance protection.</summary>
+          <p>If the buyer lets anyone go without cause in the first two years, that person gets enhanced severance, paid by the buyer. Firing people becomes expensive.</p>
+        </details>
+        <details class="term">
+          <summary>Stay bonuses.</summary>
+          <p>A share of the sale price goes into escrow and is paid straight to your employees at 6 and 12 months.</p>
+        </details>
+      </div>
 
-      <details>
-        <summary>Their pay and benefits stay the same</summary>
-        <ul class="terms">
-          <li>
-            <strong>Pay and benefits locked in.</strong>
-            Wages, commission plans and benefits stay at current levels for at least 24 months after closing.
-          </li>
-          <li>
-            <strong>Upside for key people.</strong>
-            Your managers and senior staff can share in the company's future growth through a profit pool or equity.
-          </li>
-        </ul>
-      </details>
+      <div class="card">
+        <h3>Their pay and benefits stay the same</h3>
+        <details class="term">
+          <summary>Pay and benefits locked in.</summary>
+          <p>Wages, commission plans and benefits stay at current levels for at least 24 months after closing.</p>
+        </details>
+        <details class="term">
+          <summary>Upside for key people.</summary>
+          <p>Your managers and senior staff can share in the company's future growth through a profit pool or equity.</p>
+        </details>
+      </div>
 
-      <details>
-        <summary>The company stays whole</summary>
-        <ul class="terms">
-          <li>
-            <strong>No merger or breakup without penalty.</strong>
-            If the buyer merges the company into another one or sells off parts of it, the rest of what they owe you comes due immediately.
-          </li>
-          <li>
-            <strong>Resale protection.</strong>
-            If the buyer resells within a set period, you're paid out in full first, and you get a say in who buys it next.
-          </li>
-          <li>
-            <strong>Name and location kept.</strong>
-            Your company name, brand and location stay the same for a set number of years.
-          </li>
-        </ul>
-      </details>
+      <div class="card">
+        <h3>The company stays whole</h3>
+        <details class="term">
+          <summary>No merger or breakup without penalty.</summary>
+          <p>If the buyer merges the company into another one or sells off parts of it, the rest of what they owe you comes due immediately.</p>
+        </details>
+        <details class="term">
+          <summary>Resale protection.</summary>
+          <p>If the buyer resells within a set period, you're paid out in full first, and you get a say in who buys it next.</p>
+        </details>
+        <details class="term">
+          <summary>Name and location kept.</summary>
+          <p>Your company name, brand and location stay the same for a set number of years.</p>
+        </details>
+      </div>
 
-      <details>
-        <summary>You keep a voice</summary>
-        <ul class="terms">
-          <li>
-            <strong>A seat at the table.</strong>
-            You can keep a stake in the company and a board seat, so you still have a vote after the sale.
-          </li>
-          <li>
-            <strong>Paid transition role.</strong>
-            You can stay on for 6–24 months to hand off customers and relationships at your own pace.
-          </li>
-        </ul>
-      </details>
+      <div class="card">
+        <h3>You keep a voice</h3>
+        <details class="term">
+          <summary>A seat at the table.</summary>
+          <p>You can keep a stake in the company and a board seat, so you still have a vote after the sale.</p>
+        </details>
+        <details class="term">
+          <summary>Paid transition role.</summary>
+          <p>You can stay on for 6–24 months to hand off customers and relationships at your own pace.</p>
+        </details>
+      </div>
     </div>
 
     <p style="margin-top:22px;">You choose which protections matter most. We find a buyer who will sign them.</p>
