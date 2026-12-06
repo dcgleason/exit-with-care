@@ -101,7 +101,17 @@
     display:block;text-align:center;background:var(--accent);color:#fff;
     font-weight:700;font-size:19px;padding:14px;border-radius:10px;text-decoration:none;
   }
+  .hero{display:flex;flex-direction:column;min-height:calc(100svh - 140px);}
+  .learn-more{
+    margin-top:auto;align-self:center;
+    background:var(--soft);border:1px solid var(--line);border-radius:999px;
+    color:var(--ink);font-size:16px;font-weight:600;text-decoration:none;
+    padding:10px 22px;
+  }
+  .learn-more:active{background:#e4ecf3;}
   @media (min-width:640px){
+    .hero{min-height:0;}
+    .learn-more{display:none;}
     h1{font-size:60px;}
     .btn{display:inline-block;width:auto;padding:16px 34px;}
     .under-btn{text-align:left;}
@@ -121,15 +131,16 @@
 
 <div class="wrap">
 
-  <section>
+  <section class="hero">
     <div class="label">For residential HVAC owners</div>
     <h1>Sell your HVAC company to a buyer who keeps your crew.</h1>
     <p class="sub">We find individual operators who want to buy and run a shop like yours. They sign your employee-protection terms in writing before they ever see your books.</p>
     <a class="btn" href="https://calendly.com/danny-c-gleason/30min">Get my free exit valuation</a>
     <p class="under-btn">Free, confidential, and no obligation. Nothing is shared with any buyer without your say.</p>
+    <a class="learn-more" href="#valuation">Learn more &#8595;</a>
   </section>
 
-  <section>
+  <section id="valuation">
     <div class="pilot">
       <h2>Start with a free exit valuation</h2>
       <p>Find out what your company is worth — and what it's worth with your crew terms attached. The valuation is free and confidential. No obligation, and nothing about your company goes to any buyer without your say-so.</p>
