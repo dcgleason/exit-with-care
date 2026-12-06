@@ -14,6 +14,7 @@
     --muted:#4a5560;
     --line:#d9dee3;
     --soft:#f2f6fa;
+    --card:#ffffff;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -21,60 +22,79 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink);
     font-size:19px;
-    line-height:1.5;
+    line-height:1.55;
     background:#fff;
     padding-bottom:76px;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:680px;margin:0 auto;padding:0 20px;}
-  header{border-bottom:1px solid var(--line);padding:16px 0;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .narrow{max-width:780px;}
+  header{
+    border-bottom:1px solid var(--line);padding:18px 0;
+    position:sticky;top:0;background:rgba(255,255,255,.96);z-index:40;
+    box-shadow:0 1px 12px rgba(20,24,29,.05);
+  }
   header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;}
-  .brand{font-size:22px;font-weight:800;letter-spacing:-.02em;}
+  .brand{font-size:23px;font-weight:800;letter-spacing:-.02em;}
   .brand span{color:var(--accent);}
   .hcta{
     background:var(--accent);color:#fff;font-weight:700;font-size:16px;
-    padding:10px 16px;border-radius:10px;text-decoration:none;white-space:nowrap;
+    padding:11px 20px;border-radius:10px;text-decoration:none;white-space:nowrap;
+    transition:background .15s ease;
   }
-  .hcta:active{background:var(--accent-dark);}
-  section{padding:40px 0 8px;}
-  h1{font-size:44px;line-height:1.12;letter-spacing:-.02em;font-weight:800;}
-  h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;font-weight:800;margin-bottom:14px;}
-  h3{font-size:21px;line-height:1.25;font-weight:800;margin:22px 0 6px;}
+  .hcta:hover{background:var(--accent-dark);}
+  section{padding:56px 0;}
+  .band{background:var(--soft);}
+  .band-accent{background:linear-gradient(180deg,#eaf2f9 0%,var(--soft) 100%);}
+  h1{font-size:44px;line-height:1.1;letter-spacing:-.025em;font-weight:800;}
+  h2{font-size:30px;line-height:1.18;letter-spacing:-.015em;font-weight:800;margin-bottom:16px;}
+  h3{font-size:21px;line-height:1.25;font-weight:800;margin:0 0 8px;}
   p{margin-bottom:14px;}
-  .sub{font-size:21px;color:var(--muted);margin-top:14px;}
+  .sub{font-size:21px;color:var(--muted);margin-top:18px;line-height:1.55;}
   .btn{
     display:block;width:100%;text-align:center;
     background:var(--accent);color:#fff;font-weight:700;font-size:20px;
-    padding:16px 20px;border-radius:10px;text-decoration:none;margin:22px 0 10px;
+    padding:17px 22px;border-radius:10px;text-decoration:none;margin:26px 0 12px;
+    box-shadow:0 6px 18px rgba(11,92,173,.22);
+    transition:background .15s ease, transform .15s ease;
   }
+  .btn:hover{background:var(--accent-dark);}
   .btn:active{background:var(--accent-dark);}
   .under-btn{font-size:16px;color:var(--muted);text-align:center;}
+  .label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 26px 12px;box-shadow:0 2px 10px rgba(20,24,29,.04);
+  }
+  .grid{display:grid;gap:20px;grid-template-columns:1fr;}
+  .plain{list-style:none;}
+  .plain li{padding:12px 0 12px 24px;position:relative;border-bottom:1px solid var(--line);}
+  .plain li:last-child{border-bottom:none;}
+  .plain li::before{content:"";position:absolute;left:2px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--accent);}
+  .card .plain li{border-bottom:1px solid var(--line);}
+  .terms{list-style:none;}
+  .terms li{padding:12px 0;border-bottom:1px solid var(--line);}
+  .terms li:last-child{border-bottom:none;}
+  .terms strong{display:block;font-size:19px;margin-bottom:2px;}
+  .card .terms li:first-child{padding-top:4px;}
   .steps{list-style:none;counter-reset:step;}
   .steps li{
     counter-increment:step;position:relative;
-    padding:14px 0 14px 52px;border-bottom:1px solid var(--line);
+    padding:16px 0 16px 54px;border-bottom:1px solid var(--line);
   }
   .steps li:last-child{border-bottom:none;}
   .steps li::before{
-    content:counter(step);position:absolute;left:0;top:12px;
-    width:36px;height:36px;border-radius:50%;
+    content:counter(step);position:absolute;left:0;top:14px;
+    width:38px;height:38px;border-radius:50%;
     background:var(--accent);color:#fff;font-weight:800;font-size:19px;
     display:flex;align-items:center;justify-content:center;
   }
-  .steps strong{display:block;font-size:20px;}
-  .label{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
-  .plain{list-style:none;}
-  .plain li{padding:10px 0 10px 22px;position:relative;border-bottom:1px solid var(--line);}
-  .plain li:last-child{border-bottom:none;}
-  .plain li::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;border-radius:50%;background:var(--accent);}
-  .terms{list-style:none;}
-  .terms li{padding:14px 0;border-bottom:1px solid var(--line);}
-  .terms li:last-child{border-bottom:none;}
-  .terms strong{display:block;font-size:20px;}
+  .steps strong{display:block;font-size:20px;margin-bottom:2px;}
   .faq{border-top:1px solid var(--line);}
   .faq details{border-bottom:1px solid var(--line);}
   .faq summary{
     cursor:pointer;list-style:none;position:relative;
-    font-size:19px;font-weight:700;padding:16px 34px 16px 0;
+    font-size:19px;font-weight:700;padding:18px 34px 18px 0;
   }
   .faq summary::-webkit-details-marker{display:none;}
   .faq summary::after{
@@ -82,10 +102,10 @@
     font-size:26px;font-weight:400;color:var(--accent);line-height:1;
   }
   .faq details[open] summary::after{content:"\2013";}
-  .faq p{margin:0;padding:0 0 16px;color:var(--muted);}
+  .faq p{margin:0;padding:0 0 18px;color:var(--muted);}
   .fineprint{font-size:14px;color:var(--muted);margin-top:12px;}
-  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 10px;font-size:16px;color:var(--muted);}
-  footer .fname{font-weight:800;color:var(--ink);font-size:18px;margin-bottom:6px;}
+  footer{border-top:1px solid var(--line);padding:34px 0 16px;font-size:16px;color:var(--muted);}
+  footer .fname{font-weight:800;color:var(--ink);font-size:19px;margin-bottom:6px;}
   footer a{color:var(--accent);}
   .sticky{
     position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -96,22 +116,36 @@
     display:block;text-align:center;background:var(--accent);color:#fff;
     font-weight:700;font-size:19px;padding:14px;border-radius:10px;text-decoration:none;
   }
-  .hero{display:flex;flex-direction:column;min-height:calc(100svh - 140px);}
+  .hero{display:flex;flex-direction:column;min-height:calc(100svh - 140px);padding:48px 0 56px;}
   .learn-more{
     margin-top:auto;align-self:center;
-    background:var(--soft);border:1px solid var(--line);border-radius:999px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
     color:var(--ink);font-size:16px;font-weight:600;text-decoration:none;
-    padding:10px 22px;
+    padding:10px 22px;box-shadow:0 2px 8px rgba(20,24,29,.06);
   }
   .learn-more:active{background:#e4ecf3;}
-  @media (min-width:640px){
-    .hero{min-height:0;}
+  @media (min-width:900px){
+    .hero{min-height:0;padding:84px 0 88px;}
     .learn-more{display:none;}
-    h1{font-size:54px;}
-    .btn{display:inline-block;width:auto;padding:16px 34px;}
+    h1{font-size:64px;max-width:820px;}
+    h2{font-size:34px;}
+    .sub{font-size:22px;max-width:720px;}
+    .btn{display:inline-block;width:auto;padding:17px 38px;}
     .under-btn{text-align:left;}
     body{padding-bottom:0;}
     .sticky{display:none;}
+    section{padding:72px 0;}
+    .grid-2{grid-template-columns:1fr 1fr;}
+    .grid-3{grid-template-columns:repeat(3,1fr);}
+    .grid-4{grid-template-columns:repeat(4,1fr);}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+    .steps li{
+      border:1px solid var(--line);border-radius:14px;background:#fff;
+      padding:64px 22px 18px;box-shadow:0 2px 10px rgba(20,24,29,.04);
+    }
+    .steps li::before{left:22px;top:18px;}
+    .steps li:last-child{border-bottom:1px solid var(--line);}
+    footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}
   }
 </style>
 </head>
@@ -124,104 +158,131 @@
   </div>
 </header>
 
-<div class="wrap">
-
-  <section class="hero">
+<section class="hero band-accent">
+  <div class="wrap">
     <h1>Sell your company and take care of your people post-sale.</h1>
     <p class="sub">You spent years building your company and the people in it. Exit With Care finds a buyer who will own it on your terms: keeping it whole, keeping your legacy intact and keeping your employees on the payroll. Then we write those promises into the purchase agreement, with money behind them, so they stick.</p>
     <a class="btn" href="https://calendly.com/danny-c-gleason/30min">Book a confidential 20-minute call</a>
     <p class="under-btn"><em>Confidential from the first call. No buyer learns your name without your approval.</em></p>
     <a class="learn-more" href="#afraid">Learn more &#8595;</a>
-  </section>
+  </div>
+</section>
 
-  <section id="afraid">
+<section id="afraid">
+  <div class="wrap">
+    <div class="label">The risk in most sales</div>
     <h2>What owners are afraid of</h2>
-    <p>Most owners who sell worry about the same things:</p>
-    <ul class="plain">
-      <li>A buyer merges the company into a bigger one, and the name and culture disappear.</li>
-      <li>Office staff and long-time employees get let go to "cut costs."</li>
-      <li>Pay, commissions and benefits get cut to match the new owner's system.</li>
-      <li>The company gets resold a few years later to whoever pays most.</li>
-    </ul>
-    <p style="margin-top:14px;">A buyer's verbal promise ends at closing. Written terms with money attached keep working after you leave.</p>
-  </section>
+    <div class="narrow">
+      <p>Most owners who sell worry about the same things:</p>
+      <ul class="plain">
+        <li>A buyer merges the company into a bigger one, and the name and culture disappear.</li>
+        <li>Office staff and long-time employees get let go to "cut costs."</li>
+        <li>Pay, commissions and benefits get cut to match the new owner's system.</li>
+        <li>The company gets resold a few years later to whoever pays most.</li>
+      </ul>
+      <p style="margin-top:14px;">A buyer's verbal promise ends at closing. Written terms with money attached keep working after you leave.</p>
+    </div>
+  </div>
+</section>
 
-  <section>
+<section class="band">
+  <div class="wrap">
+    <div class="label">The Exit With Care method</div>
     <h2>How we do it</h2>
-    <p>We write your terms into the deal so that keeping your people is the buyer's best financial choice.</p>
+    <p class="narrow">We write your terms into the deal so that keeping your people is the buyer's best financial choice.</p>
 
-    <h3>Your employees stay on the payroll</h3>
-    <ul class="terms">
-      <li>
-        <strong>Retention holdback.</strong>
-        Part of the price, typically 10–15%, is held back. The buyer gets it only if your team is still employed at 24 months.
-      </li>
-      <li>
-        <strong>Severance protection.</strong>
-        If the buyer lets anyone go without cause in the first two years, that person gets enhanced severance, paid by the buyer. Firing people becomes expensive.
-      </li>
-      <li>
-        <strong>Stay bonuses.</strong>
-        A share of the sale price goes into escrow and is paid straight to your employees at 6 and 12 months.
-      </li>
-    </ul>
+    <div class="grid grid-2" style="margin-top:26px;">
+      <div class="card">
+        <h3>Your employees stay on the payroll</h3>
+        <ul class="terms">
+          <li>
+            <strong>Retention holdback.</strong>
+            Part of the price, typically 10–15%, is held back. The buyer gets it only if your team is still employed at 24 months.
+          </li>
+          <li>
+            <strong>Severance protection.</strong>
+            If the buyer lets anyone go without cause in the first two years, that person gets enhanced severance, paid by the buyer. Firing people becomes expensive.
+          </li>
+          <li>
+            <strong>Stay bonuses.</strong>
+            A share of the sale price goes into escrow and is paid straight to your employees at 6 and 12 months.
+          </li>
+        </ul>
+      </div>
 
-    <h3>Their pay and benefits stay the same</h3>
-    <ul class="terms">
-      <li>
-        <strong>Pay and benefits locked in.</strong>
-        Wages, commission plans and benefits stay at current levels for at least 24 months after closing.
-      </li>
-      <li>
-        <strong>Upside for key people.</strong>
-        Your managers and senior staff can share in the company's future growth through a profit pool or equity.
-      </li>
-    </ul>
+      <div class="card">
+        <h3>Their pay and benefits stay the same</h3>
+        <ul class="terms">
+          <li>
+            <strong>Pay and benefits locked in.</strong>
+            Wages, commission plans and benefits stay at current levels for at least 24 months after closing.
+          </li>
+          <li>
+            <strong>Upside for key people.</strong>
+            Your managers and senior staff can share in the company's future growth through a profit pool or equity.
+          </li>
+        </ul>
+      </div>
 
-    <h3>The company stays whole</h3>
-    <ul class="terms">
-      <li>
-        <strong>No merger or breakup without penalty.</strong>
-        If the buyer merges the company into another one or sells off parts of it, the rest of what they owe you comes due immediately.
-      </li>
-      <li>
-        <strong>Resale protection.</strong>
-        If the buyer resells within a set period, you're paid out in full first, and you get a say in who buys it next.
-      </li>
-      <li>
-        <strong>Name and location kept.</strong>
-        Your company name, brand and location stay the same for a set number of years.
-      </li>
-    </ul>
+      <div class="card">
+        <h3>The company stays whole</h3>
+        <ul class="terms">
+          <li>
+            <strong>No merger or breakup without penalty.</strong>
+            If the buyer merges the company into another one or sells off parts of it, the rest of what they owe you comes due immediately.
+          </li>
+          <li>
+            <strong>Resale protection.</strong>
+            If the buyer resells within a set period, you're paid out in full first, and you get a say in who buys it next.
+          </li>
+          <li>
+            <strong>Name and location kept.</strong>
+            Your company name, brand and location stay the same for a set number of years.
+          </li>
+        </ul>
+      </div>
 
-    <h3>You keep a voice</h3>
-    <ul class="terms">
-      <li>
-        <strong>A seat at the table.</strong>
-        You can keep a stake in the company and a board seat, so you still have a vote after the sale.
-      </li>
-      <li>
-        <strong>Paid transition role.</strong>
-        You can stay on for 6–24 months to hand off customers and relationships at your own pace.
-      </li>
-    </ul>
+      <div class="card">
+        <h3>You keep a voice</h3>
+        <ul class="terms">
+          <li>
+            <strong>A seat at the table.</strong>
+            You can keep a stake in the company and a board seat, so you still have a vote after the sale.
+          </li>
+          <li>
+            <strong>Paid transition role.</strong>
+            You can stay on for 6–24 months to hand off customers and relationships at your own pace.
+          </li>
+        </ul>
+      </div>
+    </div>
 
-    <p style="margin-top:14px;">You choose which protections matter most. We find a buyer who will sign them.</p>
-  </section>
+    <p style="margin-top:22px;">You choose which protections matter most. We find a buyer who will sign them.</p>
+  </div>
+</section>
 
-  <section>
+<section>
+  <div class="wrap">
+    <div class="label">Long-term owners only</div>
     <h2>The buyers we bring you</h2>
-    <p>We focus on buyers who plan to run your company for 10 years or more:</p>
-    <ul class="plain">
-      <li>Family-owned holding companies</li>
-      <li>Owner-operators buying their first business</li>
-      <li>Local competitors who need your people and your reputation</li>
-      <li>Employee ownership (ESOP), where your team becomes the owners</li>
-    </ul>
-    <p style="margin-top:14px;">Every buyer answers one question before anything else: will they sign your employee terms? If they won't, they don't get your company's name.</p>
-  </section>
+    <p class="narrow">We focus on buyers who plan to run your company for 10 years or more:</p>
+    <div class="grid grid-2" style="margin-top:10px;">
+      <ul class="plain">
+        <li>Family-owned holding companies</li>
+        <li>Owner-operators buying their first business</li>
+      </ul>
+      <ul class="plain">
+        <li>Local competitors who need your people and your reputation</li>
+        <li>Employee ownership (ESOP), where your team becomes the owners</li>
+      </ul>
+    </div>
+    <p class="narrow" style="margin-top:14px;">Every buyer answers one question before anything else: will they sign your employee terms? If they won't, they don't get your company's name.</p>
+  </div>
+</section>
 
-  <section>
+<section class="band">
+  <div class="wrap">
+    <div class="label">The process</div>
     <h2>How it works</h2>
     <ol class="steps">
       <li>
@@ -241,80 +302,98 @@
         We negotiate the price and the protections together. Your attorney and CPA stay involved through closing.
       </li>
     </ol>
-  </section>
+  </div>
+</section>
 
-  <section>
+<section>
+  <div class="wrap">
+    <div class="label">Fit</div>
     <h2>Who, where and for whom</h2>
 
-    <h3>Who we work with</h3>
-    <ul class="plain">
-      <li>Owners planning to sell in the next 6 to 24 months</li>
-      <li>Companies with about $2M–$20M in annual revenue and 10–100 employees</li>
-      <li>Owners who would trade some price for the right buyer</li>
-    </ul>
-
-    <h3>Where</h3>
-    <ul class="plain">
-      <li>Virginia, Maryland and Washington, DC first</li>
-      <li>Buyers sourced nationwide</li>
-    </ul>
-
-    <h3>Industries we serve</h3>
-    <ul class="terms">
-      <li><strong>Home services:</strong> HVAC, plumbing, electrical, roofing, pest control, landscaping, garage doors, pool service</li>
-      <li><strong>Commercial services:</strong> janitorial and facility maintenance, fire and life safety, elevator service, commercial HVAC/R</li>
-      <li><strong>Skilled trades and contractors:</strong> mechanical, sitework, specialty contractors</li>
-      <li><strong>Business services:</strong> IT managed services, bookkeeping and accounting firms, insurance agencies, staffing firms</li>
-      <li><strong>Auto and fleet:</strong> auto repair, collision, towing, fleet maintenance</li>
-      <li><strong>Light manufacturing and distribution:</strong> machine shops, fabrication, local wholesale distributors</li>
-    </ul>
-
-    <p style="margin-top:14px;">If your people are the reason your company works, we want to talk.</p>
-  </section>
-
-  <section>
-    <h2>Common questions</h2>
-    <div class="faq">
-      <details>
-        <summary>Will protecting my employees lower my price?</summary>
-        <p>Sometimes. Some buyers pay full price and accept the terms. Others ask for a discount. You'll see the tradeoff in dollars before you decide anything.</p>
-      </details>
-      <details>
-        <summary>Can a buyer really be held to these promises?</summary>
-        <p>Yes, when there's money attached. Holdbacks, severance terms and payment that comes due early on a merger or resale give the buyer a financial reason to keep your people. Your attorney writes them into the purchase agreement.</p>
-      </details>
-      <details>
-        <summary>Will you sell to private equity?</summary>
-        <p>Only if you ask us to, and only if they sign your terms. Most of our outreach goes to long-term owners.</p>
-      </details>
-      <details>
-        <summary>Will my employees or competitors find out?</summary>
-        <p>No. Buyers sign an NDA before they learn your name, and you approve each one.</p>
-      </details>
-      <details>
-        <summary>How do you get paid?</summary>
-        <p>A monthly fee that counts toward a success fee paid at closing. Every fee is spelled out in writing before we start.</p>
-      </details>
-      <details>
-        <summary>Do I have to sell?</summary>
-        <p>No. You can walk away at any point before closing.</p>
-      </details>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Who we work with</h3>
+        <ul class="plain">
+          <li>Owners planning to sell in the next 6 to 24 months</li>
+          <li>Companies with about $2M–$20M in annual revenue and 10–100 employees</li>
+          <li>Owners who would trade some price for the right buyer</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Where</h3>
+        <ul class="plain">
+          <li>Virginia, Maryland and Washington, DC first</li>
+          <li>Buyers sourced nationwide</li>
+        </ul>
+      </div>
     </div>
-  </section>
 
-  <section>
-    <h2>Your people took care of your business. Make sure they're taken care of next.</h2>
+    <h3 style="margin-top:30px;">Industries we serve</h3>
+    <div class="grid grid-3">
+      <div class="card"><ul class="terms"><li><strong>Home services:</strong> HVAC, plumbing, electrical, roofing, pest control, landscaping, garage doors, pool service</li></ul></div>
+      <div class="card"><ul class="terms"><li><strong>Commercial services:</strong> janitorial and facility maintenance, fire and life safety, elevator service, commercial HVAC/R</li></ul></div>
+      <div class="card"><ul class="terms"><li><strong>Skilled trades and contractors:</strong> mechanical, sitework, specialty contractors</li></ul></div>
+      <div class="card"><ul class="terms"><li><strong>Business services:</strong> IT managed services, bookkeeping and accounting firms, insurance agencies, staffing firms</li></ul></div>
+      <div class="card"><ul class="terms"><li><strong>Auto and fleet:</strong> auto repair, collision, towing, fleet maintenance</li></ul></div>
+      <div class="card"><ul class="terms"><li><strong>Light manufacturing and distribution:</strong> machine shops, fabrication, local wholesale distributors</li></ul></div>
+    </div>
+
+    <p style="margin-top:22px;">If your people are the reason your company works, we want to talk.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="narrow" style="margin:0 auto;">
+      <div class="label">Answers</div>
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Will protecting my employees lower my price?</summary>
+          <p>Sometimes. Some buyers pay full price and accept the terms. Others ask for a discount. You'll see the tradeoff in dollars before you decide anything.</p>
+        </details>
+        <details>
+          <summary>Can a buyer really be held to these promises?</summary>
+          <p>Yes, when there's money attached. Holdbacks, severance terms and payment that comes due early on a merger or resale give the buyer a financial reason to keep your people. Your attorney writes them into the purchase agreement.</p>
+        </details>
+        <details>
+          <summary>Will you sell to private equity?</summary>
+          <p>Only if you ask us to, and only if they sign your terms. Most of our outreach goes to long-term owners.</p>
+        </details>
+        <details>
+          <summary>Will my employees or competitors find out?</summary>
+          <p>No. Buyers sign an NDA before they learn your name, and you approve each one.</p>
+        </details>
+        <details>
+          <summary>How do you get paid?</summary>
+          <p>A monthly fee that counts toward a success fee paid at closing. Every fee is spelled out in writing before we start.</p>
+        </details>
+        <details>
+          <summary>Do I have to sell?</summary>
+          <p>No. You can walk away at any point before closing.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="text-align:center;">
+    <h2 style="max-width:760px;margin-left:auto;margin-right:auto;">Your people took care of your business. Make sure they're taken care of next.</h2>
     <p>One confidential call, about 20 minutes. We'll tell you plainly whether we can help.</p>
     <a class="btn" href="https://calendly.com/danny-c-gleason/30min">Book a confidential call</a>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <div class="fname">Exit With Care</div>
-    <p>Sell your company to a long-term owner who keeps it whole.<br>
-    Contact: <a href="mailto:danny@webookleads.com">danny@webookleads.com</a></p>
-  </footer>
-
-</div>
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fname">Exit With Care</div>
+      <p>Sell your company to a long-term owner who keeps it whole.</p>
+    </div>
+    <p>Contact: <a href="mailto:danny@webookleads.com">danny@webookleads.com</a></p>
+  </div>
+</footer>
 
 <div class="sticky">
   <a href="https://calendly.com/danny-c-gleason/30min">Book a confidential call</a>
